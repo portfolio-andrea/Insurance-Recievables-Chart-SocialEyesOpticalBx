@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialEyes Optical BX | Insurance Receivables</title>
+
+<style>
+:root {
+  --navy: #20364d;
+  --teal: #477f83;
+  --ink: #263442;
+  --muted: #6b7785;
+  --line: #dfe5ea;
+  --background: #f3f5f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 34px auto;
+  padding: 0 26px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 2.2px;
+  font-weight: bold;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--navy);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.header-note {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select {
+  height: 36px;
+  border: 1px solid #cfd8df;
+  border-radius: 3px;
+  background: white;
+  padding: 0 10px;
+  color: var(--ink);
+  font: 13px Arial;
+  min-width: 150px;
+}
+
+button {
+  height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: white;
+  color: var(--navy);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0 18px;
+}
+
+.metric {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+}
+
+.metric .label {
+  font-size: 11px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.metric .value {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+.metric .hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.panel-head {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.panel-head p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.panel-body {
+  padding: 18px;
+}
+
+.chart-wrap {
+  height: 300px;
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  margin-right: 7px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  background: #f7f9fa;
+  color: #687583;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+td.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: bold;
+  color: #7a5c20;
+  background: #f7f0df;
+  padding: 5px 8px;
+  border-radius: 2px;
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 14px 0;
+}
+
+@media(max-width:700px) {
+  .page {
+    padding: 0 14px;
+    margin: 20px auto;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrap {
+    height: 250px;
+  }
+
+  .panel-body {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 620px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page {
+    margin: 0;
+    max-width: none;
+  }
+
+  .filters button {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+  <div>
+    <div class="brand">SOCIALEYES OPTICAL BX</div>
+    <h1>Insurance Receivables</h1>
+    <div class="subtitle">
+      Accounts receivable review · Payment and outstanding balance trends
+    </div>
+  </div>
+
+  <div class="header-note">
+    Internal business report<br>
+    Illustrative data
+  </div>
+</header>
+
+<section class="filters">
+
+  <div class="field">
+    <label for="startDate">From</label>
+    <input type="date" id="startDate" value="2026-11-01">
+  </div>
+
+  <div class="field">
+    <label for="endDate">Through</label>
+    <input type="date" id="endDate" value="2026-11-30">
+  </div>
+
+  <div class="field">
+    <label for="insurer">Insurance Provider</label>
+    <select id="insurer">
+      <option value="all">All Providers</option>
+      <option>EyeMed</option>
+      <option>VSP</option>
+      <option>Davis Vision</option>
+      <option>Spectera</option>
+    </select>
+  </div>
+
+  <button id="apply">Apply Dates</button>
+  <button class="secondary" id="reset">Reset</button>
+
+</section>
+
+<section class="summary">
+
+  <div class="metric">
+    <div class="label">Outstanding Balance</div>
+    <div class="value" id="outstanding">$8,250.00</div>
+    <div class="hint">Amount still unpaid</div>
+  </div>
+
+  <div class="metric">
+    <div class="label">Payments Received</div>
+    <div class="value" id="received">$3,150.00</div>
+    <div class="hint">Payments recorded in period</div>
+  </div>
+
+  <div class="metric">
+    <div class="label">Providers Reviewed</div>
+    <div class="value" id="providers">4</div>
+    <div class="hint">Insurance companies in view</div>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <div class="panel-head">
+    <h2>Outstanding Balance Trend</h2>
+    <p>Track remaining unpaid balances over the selected date range</p>
+  </div>
+
+  <div class="panel-body">
+
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div class="legend">
+      <span style="--c:#477f83">EyeMed</span>
+      <span style="--c:#20364d">VSP</span>
+      <span style="--c:#8b9ba8">Davis Vision</span>
+      <span style="--c:#b7a17a">Spectera</span>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <div class="panel-head">
+    <h2>Provider Summary</h2>
+    <p>Balance position at the selected end date</p>
+  </div>
+
+  <div class="panel-body">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Insurance Provider</th>
+          <th>Trend</th>
+          <th style="text-align:right">Outstanding Balance</th>
+          <th style="text-align:right">Payments Received</th>
+        </tr>
+      </thead>
+
+      <tbody id="summaryRows"></tbody>
+    </table>
+
+  </div>
+
+</section>
+
+<p class="note">
+  Illustrative sample values only. Replace with verified business data before relying on this report.
+  Historical snapshots are required to track balance movement accurately.
+</p>
+
+</div>
+
+<script>
+
+const providers = [
+  {
+    name: "EyeMed",
+    color: "#477f83",
+    base: 4200,
+    paid: 1450
+  },
+  {
+    name: "VSP",
+    color: "#20364d",
+    base: 3200,
+    paid: 900
+  },
+  {
+    name: "Davis Vision",
+    color: "#8b9ba8",
+    base: 2100,
+    paid: 500
+  },
+  {
+    name: "Spectera",
+    color: "#b7a17a",
+    base: 1600,
+    paid: 300
+  }
+];
+
+const dates = [
+  "2026-11-01",
+  "2026-11-07",
+  "2026-11-14",
+  "2026-11-21",
+  "2026-11-30"
+];
+
+const factors = [1, 0.93, 0.82, 0.74, 0.64];
+
+const paymentFactors = [0, 0.22, 0.48, 0.72, 1];
+
+const money = number =>
+  number.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD"
+  });
+
+function render() {
+
+  const start = document.getElementById("startDate").value;
+  const end = document.getElementById("endDate").value;
+
+  const selected = document.getElementById("insurer").value;
+
+  if (!start || !end || start > end) {
+    alert("Please select a valid date range.");
+    return;
+  }
+
+  const active = providers.filter(provider =>
+    selected === "all" || provider.name === selected
+  );
+
+  let startIndex = Math.max(
+    0,
+    dates.findIndex(date => date >= start)
+  );
+
+  let endIndex = dates.findIndex(date => date >= end);
+
+  if (endIndex < 0) {
+    endIndex = dates.length - 1;
+  }
+
+  if (end < dates[0]) {
+    endIndex = 0;
+  }
+
+  const chosenDates = dates.slice(startIndex, endIndex + 1);
+
+  if (chosenDates.length === 0) {
+    chosenDates.push(dates[Math.min(startIndex, dates.length - 1)]);
+  }
+
+  const endFactor = factors[endIndex];
+
+  const balance = active.reduce(
+    (sum, provider) => sum + provider.base * endFactor,
+    0
+  );
+
+  const received = active.reduce(
+    (sum, provider) =>
+      sum + provider.paid *
+      (paymentFactors[endIndex] - paymentFactors[startIndex]),
+    0
+  );
+
+  document.getElementById("outstanding").textContent = money(balance);
+
+  document.getElementById("received").textContent =
+    money(Math.max(0, received));
+
+  document.getElementById("providers").textContent = active.length;
+
+  document.getElementById("summaryRows").innerHTML =
+    active.map(provider => {
+
+      const current = provider.base * endFactor;
+
+      const previous =
+        provider.base * factors[Math.max(0, startIndex)];
+
+      const trend =
+        current < previous ? "Decreasing" :
+        current > previous ? "Increasing" :
+        "Stable";
+
+      const paid =
+        provider.paid *
+        Math.max(
+          0,
+          paymentFactors[endIndex] - paymentFactors[startIndex]
+        );
+
+      return `
+        <tr>
+          <td>${provider.name}</td>
+          <td><span class="status">${trend}</span></td>
+          <td class="amount">${money(current)}</td>
+          <td class="amount">${money(paid)}</td>
+        </tr>
+      `;
+
+    }).join("");
+
+  drawChart(active, chosenDates);
+}
+
+function drawChart(active, chosenDates) {
+
+  const canvas = document.getElementById("chart");
+
+  const ctx = canvas.getContext("2d");
+
+  const rect = canvas.getBoundingClientRect();
+
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.scale(dpr, dpr);
+
+  const width = rect.width;
+  const height = rect.height;
+
+  const left = 58;
+  const right = 15;
+  const top = 14;
+  const bottom = 34;
+
+  const plotWidth = width - left - right;
+  const plotHeight = height - top - bottom;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const max = Math.ceil(
+    Math.max(5000, ...active.map(provider => provider.base)) / 1000
+  ) * 1000;
+
+  ctx.font = "11px Arial";
+  ctx.fillStyle = "#778390";
+  ctx.strokeStyle = "#e8edf0";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 5; i++) {
+
+    const value = max * i / 5;
+
+    const y = top + plotHeight - (value / max) * plotHeight;
+
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(width - right, y);
+    ctx.stroke();
+
+    ctx.textAlign = "right";
+
+    ctx.fillText(
+      "$" + (value / 1000).toFixed(0) + "k",
+      left - 9,
+      y + 4
+    );
+
+  }
+
+  active.forEach(provider => {
+
+    ctx.strokeStyle = provider.color;
+    ctx.lineWidth = 2.3;
+
+    ctx.beginPath();
+
+    chosenDates.forEach((date, index) => {
+
+      const originalIndex = Math.max(0, dates.indexOf(date));
+
+      const x = left +
+        (chosenDates.length === 1
+          ? plotWidth / 2
+          : index / (chosenDates.length - 1) * plotWidth);
+
+      const y = top + plotHeight -
+        (provider.base * factors[originalIndex] / max) * plotHeight;
+
+      if (index === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+
+    });
+
+    ctx.stroke();
+
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#778390";
+
+  chosenDates.forEach((date, index) => {
+
+    const x = left +
+      (chosenDates.length === 1
+        ? plotWidth / 2
+        : index / (chosenDates.length - 1) * plotWidth);
+
+    ctx.fillText(
+      date.slice(5).replace("-", "/"),
+      x,
+      height - 10
+    );
+
+  });
+
+}
+
+document.getElementById("apply")
+  .addEventListener("click", render);
+
+document.getElementById("insurer")
+  .addEventListener("change", render);
+
+document.getElementById("reset")
+  .addEventListener("click", () => {
+
+    document.getElementById("startDate").value = "2026-11-01";
+
+    document.getElementById("endDate").value = "2026-11-30";
+
+    document.getElementById("insurer").value = "all";
+
+    render();
+
+  });
+
+window.addEventListener("resize", render);
+
+render();
+
+</script>
+
+</body>
+</html>

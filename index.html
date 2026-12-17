@@ -37,6 +37,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  gap: 20px;
   padding-bottom: 20px;
   border-bottom: 2px solid var(--navy);
 }
@@ -62,12 +63,37 @@ h1 {
   margin-top: 8px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .header-note {
   font-size: 11px;
   letter-spacing: 1px;
   color: var(--muted);
   text-align: right;
   text-transform: uppercase;
+}
+
+.report-link {
+  display: inline-block;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 10px 13px;
+  border-radius: 3px;
+  transition: background .2s ease;
+}
+
+.report-link:hover {
+  background: #edf3f4;
 }
 
 .filters {
@@ -115,6 +141,11 @@ button {
 button.secondary {
   background: white;
   color: var(--navy);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
 }
 
 .summary {
@@ -179,34 +210,40 @@ button.secondary {
   padding: 18px;
 }
 
-.chart-wrap {
-  height: 300px;
-  position: relative;
-}
-
-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.legend {
+.empty-state {
+  min-height: 190px;
   display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   color: var(--muted);
-  margin-top: 10px;
+  padding: 25px;
 }
 
-.legend span:before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
+.empty-icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--c);
-  margin-right: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.empty-state strong {
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
 }
 
 table {
@@ -236,13 +273,11 @@ td.amount {
   font-variant-numeric: tabular-nums;
 }
 
-.status {
-  font-size: 11px;
-  font-weight: bold;
-  color: #7a5c20;
-  background: #f7f0df;
-  padding: 5px 8px;
-  border-radius: 2px;
+.table-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 12px;
+  font-size: 12px;
 }
 
 .note {
@@ -263,12 +298,16 @@ td.amount {
     flex-direction: column;
   }
 
-  .summary {
-    grid-template-columns: 1fr;
+  .header-actions {
+    justify-content: flex-start;
   }
 
-  .chart-wrap {
-    height: 250px;
+  .header-note {
+    text-align: left;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
   }
 
   .panel-body {
@@ -293,6 +332,10 @@ td.amount {
   .filters button {
     display: none;
   }
+
+  .report-link {
+    display: none;
+  }
 }
 </style>
 </head>
@@ -310,9 +353,19 @@ td.amount {
     </div>
   </div>
 
-  <div class="header-note">
-    Internal business report<br>
-    Illustrative data
+  <div class="header-actions">
+    <a
+      class="report-link"
+      href="https://portfolio-andrea.github.io/Insurance-Recievables-Chart-SocialEyesOpticalBx/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Insurance Report ↗
+    </a>
+
+    <div class="header-note">
+      Internal business report
+    </div>
   </div>
 </header>
 
@@ -320,27 +373,23 @@ td.amount {
 
   <div class="field">
     <label for="startDate">From</label>
-    <input type="date" id="startDate" value="2026-11-01">
+    <input type="date" id="startDate">
   </div>
 
   <div class="field">
     <label for="endDate">Through</label>
-    <input type="date" id="endDate" value="2026-11-30">
+    <input type="date" id="endDate">
   </div>
 
   <div class="field">
     <label for="insurer">Insurance Provider</label>
     <select id="insurer">
       <option value="all">All Providers</option>
-      <option>EyeMed</option>
-      <option>VSP</option>
-      <option>Davis Vision</option>
-      <option>Spectera</option>
     </select>
   </div>
 
-  <button id="apply">Apply Dates</button>
-  <button class="secondary" id="reset">Reset</button>
+  <button id="apply" disabled>Apply Dates</button>
+  <button class="secondary" id="reset" disabled>Reset</button>
 
 </section>
 
@@ -348,19 +397,19 @@ td.amount {
 
   <div class="metric">
     <div class="label">Outstanding Balance</div>
-    <div class="value" id="outstanding">$8,250.00</div>
+    <div class="value" id="outstanding">—</div>
     <div class="hint">Amount still unpaid</div>
   </div>
 
   <div class="metric">
     <div class="label">Payments Received</div>
-    <div class="value" id="received">$3,150.00</div>
-    <div class="hint">Payments recorded in period</div>
+    <div class="value" id="received">—</div>
+    <div class="hint">Payments recorded</div>
   </div>
 
   <div class="metric">
     <div class="label">Providers Reviewed</div>
-    <div class="value" id="providers">4</div>
+    <div class="value" id="providers">—</div>
     <div class="hint">Insurance companies in view</div>
   </div>
 
@@ -370,22 +419,19 @@ td.amount {
 
   <div class="panel-head">
     <h2>Outstanding Balance Trend</h2>
-    <p>Track remaining unpaid balances over the selected date range</p>
+    <p>
+      Historical balance movement will appear here when verified report data is added.
+    </p>
   </div>
 
   <div class="panel-body">
-
-    <div class="chart-wrap">
-      <canvas id="chart"></canvas>
+    <div class="empty-state">
+      <div class="empty-icon">↗</div>
+      <strong>No trend data available</strong>
+      <p>
+        Add verified historical records to display balance changes over time.
+      </p>
     </div>
-
-    <div class="legend">
-      <span style="--c:#477f83">EyeMed</span>
-      <span style="--c:#20364d">VSP</span>
-      <span style="--c:#8b9ba8">Davis Vision</span>
-      <span style="--c:#b7a17a">Spectera</span>
-    </div>
-
   </div>
 
 </section>
@@ -394,7 +440,7 @@ td.amount {
 
   <div class="panel-head">
     <h2>Provider Summary</h2>
-    <p>Balance position at the selected end date</p>
+    <p>Balance position by insurance provider</p>
   </div>
 
   <div class="panel-body">
@@ -409,7 +455,13 @@ td.amount {
         </tr>
       </thead>
 
-      <tbody id="summaryRows"></tbody>
+      <tbody id="summaryRows">
+        <tr>
+          <td colspan="4" class="table-empty">
+            No report data has been added yet.
+          </td>
+        </tr>
+      </tbody>
     </table>
 
   </div>
@@ -417,52 +469,16 @@ td.amount {
 </section>
 
 <p class="note">
-  Illustrative sample values only. Replace with verified business data before relying on this report.
-  Historical snapshots are required to track balance movement accurately.
+  This report displays verified information only. Historical snapshots are
+  required to calculate balance movement and payment trends.
 </p>
 
 </div>
 
 <script>
 
-const providers = [
-  {
-    name: "EyeMed",
-    color: "#477f83",
-    base: 4200,
-    paid: 1450
-  },
-  {
-    name: "VSP",
-    color: "#20364d",
-    base: 3200,
-    paid: 900
-  },
-  {
-    name: "Davis Vision",
-    color: "#8b9ba8",
-    base: 2100,
-    paid: 500
-  },
-  {
-    name: "Spectera",
-    color: "#b7a17a",
-    base: 1600,
-    paid: 300
-  }
-];
-
-const dates = [
-  "2026-11-01",
-  "2026-11-07",
-  "2026-11-14",
-  "2026-11-21",
-  "2026-11-30"
-];
-
-const factors = [1, 0.93, 0.82, 0.74, 0.64];
-
-const paymentFactors = [0, 0.22, 0.48, 0.72, 1];
+// Keep this report empty until verified business information is provided.
+const providers = [];
 
 const money = number =>
   number.toLocaleString("en-US", {
@@ -471,226 +487,69 @@ const money = number =>
   });
 
 function render() {
+  const summaryRows = document.getElementById("summaryRows");
+  const insurerSelect = document.getElementById("insurer");
 
-  const start = document.getElementById("startDate").value;
-  const end = document.getElementById("endDate").value;
+  if (providers.length === 0) {
+    document.getElementById("outstanding").textContent = "—";
+    document.getElementById("received").textContent = "—";
+    document.getElementById("providers").textContent = "—";
 
-  const selected = document.getElementById("insurer").value;
+    summaryRows.innerHTML = `
+      <tr>
+        <td colspan="4" class="table-empty">
+          No report data has been added yet.
+        </td>
+      </tr>
+    `;
 
-  if (!start || !end || start > end) {
-    alert("Please select a valid date range.");
+    insurerSelect.innerHTML =
+      '<option value="all">All Providers</option>';
+
     return;
   }
+
+  // Future verified data can be displayed here.
+  const selected = insurerSelect.value;
 
   const active = providers.filter(provider =>
     selected === "all" || provider.name === selected
   );
 
-  let startIndex = Math.max(
-    0,
-    dates.findIndex(date => date >= start)
-  );
-
-  let endIndex = dates.findIndex(date => date >= end);
-
-  if (endIndex < 0) {
-    endIndex = dates.length - 1;
-  }
-
-  if (end < dates[0]) {
-    endIndex = 0;
-  }
-
-  const chosenDates = dates.slice(startIndex, endIndex + 1);
-
-  if (chosenDates.length === 0) {
-    chosenDates.push(dates[Math.min(startIndex, dates.length - 1)]);
-  }
-
-  const endFactor = factors[endIndex];
-
   const balance = active.reduce(
-    (sum, provider) => sum + provider.base * endFactor,
+    (sum, provider) => sum + provider.balance,
     0
   );
 
   const received = active.reduce(
-    (sum, provider) =>
-      sum + provider.paid *
-      (paymentFactors[endIndex] - paymentFactors[startIndex]),
+    (sum, provider) => sum + provider.paid,
     0
   );
 
   document.getElementById("outstanding").textContent = money(balance);
-
-  document.getElementById("received").textContent =
-    money(Math.max(0, received));
-
+  document.getElementById("received").textContent = money(received);
   document.getElementById("providers").textContent = active.length;
 
-  document.getElementById("summaryRows").innerHTML =
-    active.map(provider => {
-
-      const current = provider.base * endFactor;
-
-      const previous =
-        provider.base * factors[Math.max(0, startIndex)];
-
-      const trend =
-        current < previous ? "Decreasing" :
-        current > previous ? "Increasing" :
-        "Stable";
-
-      const paid =
-        provider.paid *
-        Math.max(
-          0,
-          paymentFactors[endIndex] - paymentFactors[startIndex]
-        );
-
-      return `
-        <tr>
-          <td>${provider.name}</td>
-          <td><span class="status">${trend}</span></td>
-          <td class="amount">${money(current)}</td>
-          <td class="amount">${money(paid)}</td>
-        </tr>
-      `;
-
-    }).join("");
-
-  drawChart(active, chosenDates);
+  summaryRows.innerHTML = active.map(provider => `
+    <tr>
+      <td>${provider.name}</td>
+      <td>—</td>
+      <td class="amount">${money(provider.balance)}</td>
+      <td class="amount">${money(provider.paid)}</td>
+    </tr>
+  `).join("");
 }
 
-function drawChart(active, chosenDates) {
+document.getElementById("apply").addEventListener("click", render);
 
-  const canvas = document.getElementById("chart");
+document.getElementById("insurer").addEventListener("change", render);
 
-  const ctx = canvas.getContext("2d");
-
-  const rect = canvas.getBoundingClientRect();
-
-  const dpr = window.devicePixelRatio || 1;
-
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-
-  ctx.scale(dpr, dpr);
-
-  const width = rect.width;
-  const height = rect.height;
-
-  const left = 58;
-  const right = 15;
-  const top = 14;
-  const bottom = 34;
-
-  const plotWidth = width - left - right;
-  const plotHeight = height - top - bottom;
-
-  ctx.clearRect(0, 0, width, height);
-
-  const max = Math.ceil(
-    Math.max(5000, ...active.map(provider => provider.base)) / 1000
-  ) * 1000;
-
-  ctx.font = "11px Arial";
-  ctx.fillStyle = "#778390";
-  ctx.strokeStyle = "#e8edf0";
-  ctx.lineWidth = 1;
-
-  for (let i = 0; i <= 5; i++) {
-
-    const value = max * i / 5;
-
-    const y = top + plotHeight - (value / max) * plotHeight;
-
-    ctx.beginPath();
-    ctx.moveTo(left, y);
-    ctx.lineTo(width - right, y);
-    ctx.stroke();
-
-    ctx.textAlign = "right";
-
-    ctx.fillText(
-      "$" + (value / 1000).toFixed(0) + "k",
-      left - 9,
-      y + 4
-    );
-
-  }
-
-  active.forEach(provider => {
-
-    ctx.strokeStyle = provider.color;
-    ctx.lineWidth = 2.3;
-
-    ctx.beginPath();
-
-    chosenDates.forEach((date, index) => {
-
-      const originalIndex = Math.max(0, dates.indexOf(date));
-
-      const x = left +
-        (chosenDates.length === 1
-          ? plotWidth / 2
-          : index / (chosenDates.length - 1) * plotWidth);
-
-      const y = top + plotHeight -
-        (provider.base * factors[originalIndex] / max) * plotHeight;
-
-      if (index === 0) {
-        ctx.moveTo(x, y);
-      } else {
-        ctx.lineTo(x, y);
-      }
-
-    });
-
-    ctx.stroke();
-
-  });
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#778390";
-
-  chosenDates.forEach((date, index) => {
-
-    const x = left +
-      (chosenDates.length === 1
-        ? plotWidth / 2
-        : index / (chosenDates.length - 1) * plotWidth);
-
-    ctx.fillText(
-      date.slice(5).replace("-", "/"),
-      x,
-      height - 10
-    );
-
-  });
-
-}
-
-document.getElementById("apply")
-  .addEventListener("click", render);
-
-document.getElementById("insurer")
-  .addEventListener("change", render);
-
-document.getElementById("reset")
-  .addEventListener("click", () => {
-
-    document.getElementById("startDate").value = "2026-11-01";
-
-    document.getElementById("endDate").value = "2026-11-30";
-
-    document.getElementById("insurer").value = "all";
-
-    render();
-
-  });
-
-window.addEventListener("resize", render);
+document.getElementById("reset").addEventListener("click", () => {
+  document.getElementById("startDate").value = "";
+  document.getElementById("endDate").value = "";
+  document.getElementById("insurer").value = "all";
+  render();
+});
 
 render();
 

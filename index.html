@@ -1,559 +1,305 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SocialEyes Optical BX | Insurance Receivables</title>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root {
-  --navy: #20364d;
-  --teal: #477f83;
-  --ink: #263442;
-  --muted: #6b7785;
-  --line: #dfe5ea;
-  --background: #f3f5f6;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.page {
-  max-width: 1180px;
-  margin: 34px auto;
-  padding: 0 26px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid var(--navy);
-}
-
-.brand {
-  font-size: 12px;
-  letter-spacing: 2.2px;
-  font-weight: bold;
-  color: var(--teal);
-  margin-bottom: 8px;
-}
-
-h1 {
-  font-size: 25px;
-  font-weight: 600;
-  margin: 0;
-  color: var(--navy);
-}
-
-.subtitle {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.header-note {
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--muted);
-  text-align: right;
-  text-transform: uppercase;
-}
-
-.report-link {
-  display: inline-block;
-  color: var(--navy);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
-  border: 1px solid var(--line);
-  background: white;
-  padding: 10px 13px;
-  border-radius: 3px;
-  transition: background .2s ease;
-}
-
-.report-link:hover {
-  background: #edf3f4;
-}
-
-.filters {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 18px 0;
-}
-
-.field label {
-  display: block;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 7px;
-}
-
-.field input,
-.field select {
-  height: 36px;
-  border: 1px solid #cfd8df;
-  border-radius: 3px;
-  background: white;
-  padding: 0 10px;
-  color: var(--ink);
-  font: 13px Arial;
-  min-width: 150px;
-}
-
-button {
-  height: 36px;
-  padding: 0 15px;
-  border: 1px solid var(--navy);
-  border-radius: 3px;
-  background: var(--navy);
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: white;
-  color: var(--navy);
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 4px 0 18px;
-}
-
-.metric {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 16px 18px;
-}
-
-.metric .label {
-  font-size: 11px;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: bold;
-}
-
-.metric .value {
-  font-size: 25px;
-  font-weight: 600;
-  color: var(--navy);
-  margin-top: 10px;
-}
-
-.metric .hint {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.panel {
-  background: white;
-  border: 1px solid var(--line);
-  margin-bottom: 16px;
-}
-
-.panel-head {
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.panel-head h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--navy);
-}
-
-.panel-head p {
-  margin: 5px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.panel-body {
-  padding: 18px;
-}
-
-.empty-state {
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--muted);
-  padding: 25px;
-}
-
-.empty-icon {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--teal);
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-.empty-state strong {
-  color: var(--navy);
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.empty-state p {
-  font-size: 12px;
-  margin: 0;
-  line-height: 1.5;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-th {
-  text-align: left;
-  background: #f7f9fa;
-  color: #687583;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .7px;
-  padding: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-td {
-  padding: 12px;
-  border-bottom: 1px solid #edf0f2;
-}
-
-td.amount {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.table-empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 35px 12px;
-  font-size: 12px;
-}
-
-.note {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 14px 0;
-}
-
-@media(max-width:700px) {
-  .page {
-    padding: 0 14px;
-    margin: 20px auto;
-  }
-
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .header-actions {
-    justify-content: flex-start;
-  }
-
-  .header-note {
-    text-align: left;
-  }
-
-  .summary {
-    grid-template-columns: 1fr;
-  }
-
-  .panel-body {
-    overflow-x: auto;
-  }
-
-  table {
-    min-width: 620px;
-  }
-}
-
-@media print {
-  body {
-    background: white;
-  }
-
-  .page {
-    margin: 0;
-    max-width: none;
-  }
-
-  .filters button {
-    display: none;
-  }
-
-  .report-link {
-    display: none;
-  }
-}
+:root{--navy:#20364d;--teal:#477f83;--ink:#263442;--muted:#6b7785;--line:#dfe5ea;--background:#f3f5f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{max-width:1180px;margin:34px auto;padding:0 26px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--navy)}
+.brand{font-size:12px;letter-spacing:2.2px;font-weight:bold;color:var(--teal);margin-bottom:8px}
+h1{font-size:25px;font-weight:600;margin:0;color:var(--navy)}
+.subtitle{font-size:13px;color:var(--muted);margin-top:8px}
+.header-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.header-note{font-size:11px;letter-spacing:1px;color:var(--muted);text-align:right;text-transform:uppercase}
+.report-link{display:inline-block;color:var(--navy);text-decoration:none;font-size:12px;font-weight:bold;border:1px solid var(--line);background:white;padding:10px 13px;border-radius:3px}
+.report-link:hover{background:#edf3f4}
+.filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px;padding:18px 0}
+.field label{display:block;font-size:11px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select{height:36px;border:1px solid #cfd8df;border-radius:3px;background:white;padding:0 10px;color:var(--ink);font:13px Arial;min-width:150px}
+button{height:36px;padding:0 15px;border:1px solid var(--navy);border-radius:3px;background:var(--navy);color:white;font-size:12px;font-weight:bold;cursor:pointer}
+button.secondary{background:white;color:var(--navy)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.metric{background:white;border:1px solid var(--line);padding:16px 18px}
+.metric .label{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:bold}
+.metric .value{font-size:25px;font-weight:600;color:var(--navy);margin-top:10px}
+.metric .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.panel{background:white;border:1px solid var(--line);margin-bottom:16px}
+.panel-head{padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:14px;font-weight:bold;color:var(--navy)}
+.panel-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.panel-body{padding:18px}
+.chart-wrap{height:320px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;background:#f7f9fa;color:#687583;font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid #edf0f2}
+td.amount{text-align:right;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 0}
+@media(max-width:700px){.page{padding:0 14px;margin:20px auto}header{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start}.header-note{text-align:left}.summary{grid-template-columns:1fr}.chart-wrap{height:260px}table{min-width:620px}}
+@media print{body{background:white}.page{margin:0;max-width:none}.filters button,.report-link{display:none}}
 </style>
 </head>
-
 <body>
-
 <div class="page">
-
 <header>
-  <div>
-    <div class="brand">SOCIALEYES OPTICAL BX</div>
-    <h1>Insurance Receivables</h1>
-    <div class="subtitle">
-      Accounts receivable review · Payment and outstanding balance trends
-    </div>
-  </div>
-
-  <div class="header-actions">
-    <a
-      class="report-link"
-      href="https://portfolio-andrea.github.io/Insurance-Glasses/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Glasses Report ↗
-    </a>
-
-    <div class="header-note">
-      Internal business report
-    </div>
-  </div>
+ <div><div class="brand">SOCIALEYES OPTICAL BX</div><h1>Insurance Receivables</h1>
+ <div class="subtitle">Accounts receivable review · Payment and outstanding balance trends</div></div>
+ <div class="header-actions"><a class="report-link" href="https://portfolio-andrea.github.io/Insurance-Glasses/" target="_blank" rel="noopener noreferrer">Glasses Report ↗</a><div class="header-note">Internal business report</div></div>
 </header>
 
 <section class="filters">
-
-  <div class="field">
-    <label for="startDate">From</label>
-    <input type="date" id="startDate">
-  </div>
-
-  <div class="field">
-    <label for="endDate">Through</label>
-    <input type="date" id="endDate">
-  </div>
-
-  <div class="field">
-    <label for="insurer">Insurance Provider</label>
-    <select id="insurer">
-      <option value="all">All Providers</option>
-    </select>
-  </div>
-
-  <button id="apply" disabled>Apply Dates</button>
-  <button class="secondary" id="reset" disabled>Reset</button>
-
+ <div class="field"><label for="startDate">From</label><input type="date" id="startDate"></div>
+ <div class="field"><label for="endDate">Through</label><input type="date" id="endDate"></div>
+ <div class="field"><label for="insurer">Insurance Provider</label><select id="insurer"><option value="all">All Providers</option></select></div>
+ <button id="apply">Apply Filters</button>
+ <button class="secondary" id="reset">Reset</button>
 </section>
 
 <section class="summary">
-
-  <div class="metric">
-    <div class="label">Outstanding Balance</div>
-    <div class="value" id="outstanding">—</div>
-    <div class="hint">Amount still unpaid</div>
-  </div>
-
-  <div class="metric">
-    <div class="label">Payments Received</div>
-    <div class="value" id="received">—</div>
-    <div class="hint">Payments recorded</div>
-  </div>
-
-  <div class="metric">
-    <div class="label">Providers Reviewed</div>
-    <div class="value" id="providers">—</div>
-    <div class="hint">Insurance companies in view</div>
-  </div>
-
+ <div class="metric"><div class="label">Outstanding Balance</div><div class="value" id="outstanding">—</div><div class="hint">Unpaid and authorized claims</div></div>
+ <div class="metric"><div class="label">Insurance Coverage Recorded</div><div class="value" id="received">—</div><div class="hint">Coverage amounts entered in the sheet</div></div>
+ <div class="metric"><div class="label">Providers Reviewed</div><div class="value" id="providers">—</div><div class="hint">Insurance companies in view</div></div>
 </section>
 
 <section class="panel">
-
-  <div class="panel-head">
-    <h2>Outstanding Balance Trend</h2>
-    <p>
-      Historical balance movement will appear here when verified report data is added.
-    </p>
-  </div>
-
-  <div class="panel-body">
-    <div class="empty-state">
-      <div class="empty-icon">↗</div>
-      <strong>No trend data available</strong>
-      <p>
-        Add verified historical records to display balance changes over time.
-      </p>
-    </div>
-  </div>
-
+ <div class="panel-head">
+  <h2>Outstanding Balance Trend</h2>
+  <p>Unpaid claim balances grouped by service month. This is a service-date breakdown, not a historical month-end balance snapshot.</p>
+ </div>
+ <div class="panel-body"><div class="chart-wrap"><canvas id="trendChart" aria-label="Monthly outstanding claim balance trend" role="img"></canvas></div></div>
 </section>
 
 <section class="panel">
-
-  <div class="panel-head">
-    <h2>Provider Summary</h2>
-    <p>Balance position by insurance provider</p>
+ <div class="panel-head">
+  <h2>Provider Summary</h2>
+  <p>Outstanding balances and recorded insurance coverage by provider</p>
+ </div>
+ <div class="panel-body">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Insurance Provider</th>
+      <th style="text-align:right">Unpaid Claims</th>
+      <th style="text-align:right">Outstanding Balance</th>
+      <th style="text-align:right">Coverage Recorded</th>
+     </tr>
+    </thead>
+    <tbody id="summaryRows"></tbody>
+   </table>
   </div>
-
-  <div class="panel-body">
-
-    <table>
-      <thead>
-        <tr>
-          <th>Insurance Provider</th>
-          <th>Trend</th>
-          <th style="text-align:right">Outstanding Balance</th>
-          <th style="text-align:right">Payments Received</th>
-        </tr>
-      </thead>
-
-      <tbody id="summaryRows">
-        <tr>
-          <td colspan="4" class="table-empty">
-            No report data has been added yet.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-  </div>
-
+ </div>
 </section>
 
 <p class="note">
-  This report displays verified information only. Historical snapshots are
-  required to calculate balance movement and payment trends.
+Report data is based on the supplied insurance sheet. Paid claims are excluded from outstanding totals and the trend chart. Blank patient rows are ignored. Dates entered with a two-digit year were interpreted as 2026 to match the report period. The two service dates that were entered as 2027 have been corrected to 2026 to match the 2026 report period.
 </p>
-
 </div>
 
 <script>
+const providers = [
+{"name":"Adelyn Algarin","dob":"07/02/1977","service":"12/02/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Luis Lugo Andino","dob":"02/15/1960","service":"12/09/2026","provider":"EyeMed","claim":280.0,"coverage":0.0,"outstanding":280.0,"status":"Pending"},
+{"name":"Joseph Abubonsrah","dob":"02/07/1970","service":"11/09/2026","provider":"EyeMed","claim":1028.0,"coverage":350.0,"outstanding":678.0,"status":"Pending"},
+{"name":"Jose Alberto Bodden Hill","dob":"03/25/1984","service":"11/23/2026","provider":"Metro Plus Health","claim":400.0,"coverage":0.0,"outstanding":400.0,"status":"Pending"},
+{"name":"Davidson Andrea M","dob":"10/09/2026","service":"12/03/2026","provider":"Metro Plus Health","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Altagracia Arias Castillo","dob":"08/02/1963","service":"11/04/2026","provider":"Metro Plus Health","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Leslie Alba Diaz","dob":"05/11/2007","service":"11/23/2026","provider":"Metro Plus Health","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Hawawu Abubakar","dob":"02/17/1980","service":"11/23/2026","provider":"Metro Plus Health","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Modupe Adepitan&#x20;","dob":"06/20/1956","service":"04/02/2026","provider":"EyeMed","claim":308.0,"coverage":0.0,"outstanding":308.0,"status":"Pending"},
+{"name":"Carmen Juan Alexander","dob":"01/17/1965","service":"10/07/2026","provider":"EyeMed","claim":1975.0,"coverage":450.0,"outstanding":1525.0,"status":"Pending"},
+{"name":"Tomika Bell&#x20;","dob":"12/27/1972","service":"12/03/2026","provider":"Metro Plus Health","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Moses Bemba&#x20;","dob":"04/05/2023","service":"11/11/2026","provider":"BCBS","claim":375.0,"coverage":0.0,"outstanding":375.0,"status":"Pending"},
+{"name":"James Brown&#x20;","dob":"04/16/1935","service":"11/05/2026","provider":"EyeMed","claim":222.0,"coverage":0.0,"outstanding":222.0,"status":"Pending"},
+{"name":"Zamira Briggs","dob":"11/29/2017","service":"12/07/2026","provider":"Superior Vision","claim":375.0,"coverage":0.0,"outstanding":375.0,"status":"Pending"},
+{"name":"Dilcia Santana Cuello","dob":"04/22/1968","service":"12/01/2026","provider":"EyeMed","claim":849.0,"coverage":0.0,"outstanding":849.0,"status":"Pending"},
+{"name":"Claudia Castillo De Colindres","dob":"10/31/1954","service":"12/02/2026","provider":"1199SEIU","claim":849.0,"coverage":0.0,"outstanding":849.0,"status":"Pending"},
+{"name":"Dalia Cordero","dob":"1/17/1980","service":"07/29/2026","provider":"March Vision Care","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Ana M Colon","dob":"09/12/1962","service":"12/03/2026","provider":"EyeMed","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Antonia Clotter","dob":"08/12/1951","service":"10/21/2026","provider":"March Vision Care","claim":899.0,"coverage":0.0,"outstanding":899.0,"status":"Pending"},
+{"name":"Juan Colon","dob":"01/27/1958","service":"12/10/2026","provider":"EyeMed","claim":439.0,"coverage":0.0,"outstanding":439.0,"status":"Pending"},
+{"name":"Shaqula Carter&#x20;","dob":"03/29/1984","service":"08/20/2026","provider":"EyeMed","claim":329.0,"coverage":0.0,"outstanding":329.0,"status":"Pending"},
+{"name":"David Carmichael","dob":"03/09/1966","service":"11/02/2026","provider":"Medicaid","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Authorized"},
+{"name":"Jose Camacho","dob":"12/11/1975","service":"10/22/2026","provider":"Medicaid","claim":626.0,"coverage":0.0,"outstanding":626.0,"status":"Authorized"},
+{"name":"Maria Carela","dob":"12/10/1959","service":"08/12/2026","provider":"EyeMed","claim":329.0,"coverage":0.0,"outstanding":329.0,"status":"Authorized"},
+{"name":"Wilfredo Cepeda Santana","dob":"06/15/1946","service":"12/08/2026","provider":"EyeMed","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Frias Minerva","dob":"08/05/1950","service":"12/09/2026","provider":"EyeMed","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Margarita Rosario","dob":"05/11/1989","service":"12/04/2026","provider":"Metro Plus Health","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Jose Ortiz&#x20;","dob":"02/05/1968","service":"12/01/2026","provider":"Metro Plus Health","claim":849.0,"coverage":0.0,"outstanding":849.0,"status":"Pending"},
+{"name":"Ana Nunez","dob":"12/14/1973","service":"12/10/2026","provider":"Metro Plus Health","claim":527.0,"coverage":0.0,"outstanding":527.0,"status":"Pending"},
+{"name":"Indira Giral&#x20;","dob":"10/17/1984","service":"12/10/2026","provider":"Metro Plus Health","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Kiara Miranda","dob":"2/15/1999","service":"12/08/2026","provider":"EyeMed","claim":529.0,"coverage":125.0,"outstanding":404.0,"status":"Pending"},
+{"name":"Belkis Pimental","dob":"11/15/1962","service":"12/10/2026","provider":"EyeMed","claim":125.0,"coverage":0.0,"outstanding":125.0,"status":"Pending"},
+{"name":"Enmanuel Tirado","dob":"12/28/1981","service":"12/10/2026","provider":"Metro Plus Health","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Pedro Jose Berte&#x20;","dob":"10/24/1968","service":"12/10/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Hugo Pignataro","dob":"12/05/1964","service":"12/01/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Edwin Diaz&#x20;","dob":"07/26/1961","service":"11/19/2026","provider":"Metro Plus Health","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Maria D Cabrales","dob":"04/04/1958","service":"11/05/2026","provider":"Hamaspick Choice","claim":626.0,"coverage":0.0,"outstanding":626.0,"status":"Pending"},
+{"name":"Richard Dolores G","dob":"02/25/2009","service":"09/17/2026","provider":"EyeMed","claim":554.0,"coverage":0.0,"outstanding":554.0,"status":"Paid"},
+{"name":"Nathaniel Dunlap&#x20;","dob":"02/19/1951","service":"11/05/2026","provider":"March Vision Care","claim":924.0,"coverage":0.0,"outstanding":924.0,"status":"Pending"},
+{"name":"Bakusa Dukuray","dob":"06/04/1949","service":"11/11/2026","provider":"Medicaid","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Mayerly Espinosa","dob":"07/02/1981","service":"12/04/2026","provider":"Superior Vision","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Carmen Padilla&#x20;","dob":"07/19/1965","service":"12/11/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Jayden Guiot","dob":"02/23/2003","service":"12/16/2026","provider":"EyeMed","claim":305.0,"coverage":0.0,"outstanding":305.0,"status":"Pending"},
+{"name":"Talon Williams&#x20;","dob":"12/01/1985","service":"12/11/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Letitia Dozier","dob":"04/13/1973","service":"12/11/2026","provider":"EyeMed","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Madisyn Pinckney","dob":"07/10/2015","service":"12/11/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Zalaya Feliciano","dob":"11/07/2015","service":"08/24/2026","provider":"Metro Plus Health","claim":614.0,"coverage":0.0,"outstanding":614.0,"status":"Pending"},
+{"name":"Luis Bolivar Figueroa","dob":"07/24/1944","service":"12/04/2026","provider":"EyeMed","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Star Frade","dob":"11/03/1993","service":"05/20/2026","provider":"March Vision Care","claim":329.0,"coverage":0.0,"outstanding":329.0,"status":"Pending"},
+{"name":"Abraham Fashakin","dob":"11/22/1945","service":"11/20/2026","provider":"EyeMed","claim":375.0,"coverage":0.0,"outstanding":375.0,"status":"Pending"},
+{"name":"Caramel Firth","dob":"02/21/1954","service":"12/04/2026","provider":"Aetna","claim":1199.0,"coverage":0.0,"outstanding":1199.0,"status":"Pending"},
+{"name":"Michael Foudja","dob":"07/04/1993","service":"10/12/2026","provider":"Superior Vision","claim":225.0,"coverage":0.0,"outstanding":225.0,"status":"Pending"},
+{"name":"Alexis Gonzalez","dob":"02/18/1976","service":"07/29/2026","provider":"VSP Vision Service","claim":1449.0,"coverage":0.0,"outstanding":1449.0,"status":"Pending"},
+{"name":"Felicita Gil","dob":"03/01/1958","service":"09/25/2026","provider":"EyeMed","claim":587.0,"coverage":0.0,"outstanding":587.0,"status":"Pending"},
+{"name":"Sergio Grullon","dob":"11/09/1954","service":"12/02/2026","provider":"Medicaid","claim":1625.0,"coverage":0.0,"outstanding":1625.0,"status":"Pending"},
+{"name":"Edward Guzman&#x20;","dob":"04/26/1979","service":"12/14/2026","provider":"EyeMed","claim":300.0,"coverage":0.0,"outstanding":300.0,"status":"Pending"},
+{"name":"Rosanny Grullon Dejesus","dob":"12/23/1979","service":"11/04/2026","provider":"EyeMed","claim":447.0,"coverage":0.0,"outstanding":447.0,"status":"Pending"},
+{"name":"Derick Garcia","dob":"08/10/2004","service":"05/22/2026","provider":"Davis Vision","claim":329.0,"coverage":0.0,"outstanding":329.0,"status":"Paid"},
+{"name":"Amadou Golfa","dob":"10/18/1988","service":"12/07/2026","provider":"Metro Plus Health","claim":404.0,"coverage":0.0,"outstanding":404.0,"status":"Pending"}
+];
 
-// Keep this report empty until verified business information is provided.
-const providers = [];
+const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const parseDate = value => {
+ const [m,d,y]=value.split("/").map(Number);
+ return new Date(y,m-1,d);
+};
+const monthKey = date =>
+ `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
+const monthLabel = key => {
+ const [y,m]=key.split("-").map(Number);
+ return new Date(y,m-1,1).toLocaleDateString("en-US",{month:"short",year:"numeric"});
+};
 
-const money = number =>
-  number.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD"
-  });
+let chart;
 
-function render() {
-  const summaryRows = document.getElementById("summaryRows");
-  const insurerSelect = document.getElementById("insurer");
+function getFiltered() {
+ const start=document.getElementById("startDate").value;
+ const end=document.getElementById("endDate").value;
+ const insurer=document.getElementById("insurer").value;
 
-  if (providers.length === 0) {
-    document.getElementById("outstanding").textContent = "—";
-    document.getElementById("received").textContent = "—";
-    document.getElementById("providers").textContent = "—";
-
-    summaryRows.innerHTML = `
-      <tr>
-        <td colspan="4" class="table-empty">
-          No report data has been added yet.
-        </td>
-      </tr>
-    `;
-
-    insurerSelect.innerHTML =
-      '<option value="all">All Providers</option>';
-
-    return;
-  }
-
-  // Future verified data can be displayed here.
-  const selected = insurerSelect.value;
-
-  const active = providers.filter(provider =>
-    selected === "all" || provider.name === selected
-  );
-
-  const balance = active.reduce(
-    (sum, provider) => sum + provider.balance,
-    0
-  );
-
-  const received = active.reduce(
-    (sum, provider) => sum + provider.paid,
-    0
-  );
-
-  document.getElementById("outstanding").textContent = money(balance);
-  document.getElementById("received").textContent = money(received);
-  document.getElementById("providers").textContent = active.length;
-
-  summaryRows.innerHTML = active.map(provider => `
-    <tr>
-      <td>${provider.name}</td>
-      <td>—</td>
-      <td class="amount">${money(provider.balance)}</td>
-      <td class="amount">${money(provider.paid)}</td>
-    </tr>
-  `).join("");
+ return providers.filter(p=>
+  p.status.toLowerCase()!=="paid" &&
+  (insurer==="all"||p.provider===insurer) &&
+  (!start||parseDate(p.service)>=new Date(start+"T00:00:00")) &&
+  (!end||parseDate(p.service)<=new Date(end+"T23:59:59"))
+ );
 }
 
-document.getElementById("apply").addEventListener("click", render);
+function render() {
+ const active=getFiltered();
+ const balance=active.reduce((s,p)=>s+p.outstanding,0);
+ const coverage=active.reduce((s,p)=>s+p.coverage,0);
+ const names=[...new Set(active.map(p=>p.provider))].sort();
 
-document.getElementById("insurer").addEventListener("change", render);
+ document.getElementById("outstanding").textContent=money(balance);
+ document.getElementById("received").textContent=money(coverage);
+ document.getElementById("providers").textContent=names.length;
 
-document.getElementById("reset").addEventListener("click", () => {
-  document.getElementById("startDate").value = "";
-  document.getElementById("endDate").value = "";
-  document.getElementById("insurer").value = "all";
-  render();
+ const grouped={};
+
+ active.forEach(p=>{
+  const k=monthKey(parseDate(p.service));
+  grouped[k]=(grouped[k]||0)+p.outstanding;
+ });
+
+ const keys=Object.keys(grouped).sort();
+
+ if(chart) chart.destroy();
+
+ chart=new Chart(document.getElementById("trendChart"),{
+  type:"line",
+  data:{
+   labels:keys.map(monthLabel),
+   datasets:[{
+    label:"Outstanding balance",
+    data:keys.map(k=>grouped[k]),
+    borderColor:"#477f83",
+    backgroundColor:"rgba(71,127,131,.12)",
+    fill:true,
+    tension:.28,
+    pointRadius:4,
+    pointHoverRadius:6,
+    borderWidth:2
+   }]
+  },
+  options:{
+   responsive:true,
+   maintainAspectRatio:false,
+   plugins:{
+    legend:{display:false},
+    tooltip:{
+     callbacks:{
+      label:ctx=>money(ctx.parsed.y)
+     }
+    }
+   },
+   scales:{
+    y:{
+     beginAtZero:true,
+     ticks:{
+      callback:v=>"$"+Number(v).toLocaleString()
+     }
+    },
+    x:{grid:{display:false}}
+   }
+  }
+ });
+
+ const sums={};
+
+ active.forEach(p=>{
+  if(!sums[p.provider]){
+   sums[p.provider]={count:0,balance:0,coverage:0};
+  }
+  sums[p.provider].count++;
+  sums[p.provider].balance+=p.outstanding;
+  sums[p.provider].coverage+=p.coverage;
+ });
+
+ const tbody=document.getElementById("summaryRows");
+
+ tbody.innerHTML=names.length
+  ?names.map(n=>`
+   <tr>
+    <td>${n}</td>
+    <td class="amount">${sums[n].count}</td>
+    <td class="amount">${money(sums[n].balance)}</td>
+    <td class="amount">${money(sums[n].coverage)}</td>
+   </tr>
+  `).join("")
+  :'<tr><td colspan="4" style="text-align:center;padding:30px;color:#6b7785">No matching claims.</td></tr>';
+}
+
+function populateProviders() {
+ const select=document.getElementById("insurer");
+
+ [...new Set(providers.map(p=>p.provider))]
+  .sort()
+  .forEach(n=>{
+   const o=document.createElement("option");
+   o.value=n;
+   o.textContent=n;
+   select.appendChild(o);
+  });
+}
+
+document.getElementById("apply").addEventListener("click",render);
+document.getElementById("insurer").addEventListener("change",render);
+document.getElementById("reset").addEventListener("click",()=>{
+ document.getElementById("startDate").value="";
+ document.getElementById("endDate").value="";
+ document.getElementById("insurer").value="all";
+ render();
 });
 
+populateProviders();
 render();
-
 </script>
-
 </body>
 </html>
